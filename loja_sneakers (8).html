@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEPUP — Sneakers Premium</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0A0A0A; --card: #141414; --card2: #1C1C1C;
+    --cream: #F5F0E8; --orange: #FF4D00; --orange2: #FF6B2B;
+    --muted: #888; --border: #2A2A2A;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--cream); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(10,10,10,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 4px; color: var(--cream); text-decoration: none; }
+  .logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--cream); }
+  .cart-btn { position: relative; background: var(--orange); border: none; color: #fff; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 10px 22px; border-radius: 2px; cursor: pointer; transition: background .2s; }
+  .cart-btn:hover { background: var(--orange2); }
+  .cart-count { position: absolute; top: -8px; right: -8px; background: var(--cream); color: var(--bg); width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .cart-count.bump { transform: scale(1.5); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 48px 80px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 70% 50%, #FF4D0015 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--orange); margin-bottom: 20px; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(72px, 12vw, 160px); line-height: .92; letter-spacing: 2px; color: var(--cream); margin-bottom: 28px; position: relative; z-index: 1; }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero-sub { font-size: 16px; color: var(--muted); font-weight: 300; max-width: 400px; line-height: 1.7; margin-bottom: 40px; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--orange); color: #fff; border: none; padding: 16px 40px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: background .2s, transform .15s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--orange2); transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--border); padding: 16px 40px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: border-color .2s, transform .15s; text-decoration: none; display: inline-block; }
+  .btn-ghost:hover { border-color: var(--cream); transform: translateY(-2px); }
+  .hero-stats { position: absolute; bottom: 60px; right: 48px; display: flex; gap: 48px; }
+  .stat-item { text-align: right; }
+  .stat-number { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--cream); letter-spacing: 2px; }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* MARQUEE */
+  .marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; background: var(--card); }
+  .marquee-track { display: flex; gap: 60px; width: max-content; animation: marquee 18s linear infinite; }
+  .marquee-item { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 4px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+  .marquee-item span { color: var(--orange); margin: 0 20px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* PRODUCTS */
+  .section { padding: 80px 48px; }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 60px); letter-spacing: 2px; line-height: 1; }
+  .section-sub { font-size: 13px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+  .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-tab { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 8px 18px; border-radius: 2px; cursor: pointer; transition: all .2s; }
+  .filter-tab:hover, .filter-tab.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: transform .3s ease, border-color .3s ease; }
+  .product-card:hover { transform: translateY(-6px); border-color: #3A3A3A; }
+  .product-card.hidden { display: none; }
+  .product-image-wrap { height: 240px; background: var(--card2); display: flex; align-items: center; justify-content: center; position: relative; font-size: 80px; transition: background .3s; }
+  .product-card:hover .product-image-wrap { background: #222; }
+  .product-badge { position: absolute; top: 14px; left: 14px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; }
+  .product-badge.new { background: #00C48C; }
+  .product-info { padding: 20px; }
+  .product-brand { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+  .product-name { font-size: 15px; font-weight: 500; color: var(--cream); margin-bottom: 4px; }
+  .product-model { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+  .price-new { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px; color: var(--cream); }
+  .add-btn { background: var(--orange); border: none; color: #fff; width: 40px; height: 40px; border-radius: 2px; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s, transform .15s; flex-shrink: 0; }
+  .add-btn:hover { background: var(--orange2); transform: scale(1.1); }
+
+  /* PROMO */
+  .promo-banner { margin: 0 48px 80px; background: linear-gradient(135deg, #FF4D00, #FF6B2B); border-radius: 4px; padding: 60px 48px; display: flex; align-items: center; justify-content: space-between; overflow: hidden; position: relative; flex-wrap: wrap; gap: 20px; }
+  .promo-banner::before { content: 'SALE'; position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 300px; color: rgba(255,255,255,.06); right: -20px; top: 50%; transform: translateY(-50%); pointer-events: none; line-height: 1; }
+  .promo-tag { font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 12px; }
+  .promo-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 80px); line-height: .9; letter-spacing: 2px; color: #fff; margin-bottom: 16px; }
+  .promo-desc { font-size: 14px; color: rgba(255,255,255,.8); max-width: 360px; line-height: 1.6; margin-bottom: 24px; }
+  .promo-discount { font-family: 'Bebas Neue', sans-serif; font-size: clamp(80px, 14vw, 160px); color: #fff; line-height: .85; letter-spacing: 2px; }
+  .promo-discount sup { font-size: .4em; vertical-align: super; }
+  .promo-off { font-size: 13px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,.7); }
+
+  /* FEATURES */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; padding: 0 48px 80px; }
+  .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 32px; }
+  .feature-icon { font-size: 36px; margin-bottom: 16px; }
+  .feature-title { font-size: 15px; font-weight: 600; color: var(--cream); margin-bottom: 8px; }
+  .feature-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 4px; }
+  .footer-logo span { color: var(--orange); }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--cream); }
+
+  /* CART */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-panel { position: fixed; top: 0; right: -440px; width: 420px; height: 100vh; background: var(--card); border-left: 1px solid var(--border); z-index: 201; display: flex; flex-direction: column; transition: right .35s cubic-bezier(.4,0,.2,1); }
+  .cart-panel.open { right: 0; }
+  .cart-header { padding: 28px 28px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .cart-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; }
+  .close-btn { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; padding: 4px 8px; border-radius: 2px; transition: color .2s; }
+  .close-btn:hover { color: var(--cream); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+  .cart-empty { text-align: center; padding: 60px 0; color: var(--muted); }
+  .cart-empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .cart-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .cart-item-img { width: 64px; height: 64px; background: var(--card2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-brand { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+  .cart-item-name { font-size: 14px; font-weight: 500; color: var(--cream); margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-item-controls { display: flex; align-items: center; gap: 10px; }
+  .qty-btn { background: var(--card2); border: 1px solid var(--border); color: var(--cream); width: 28px; height: 28px; border-radius: 2px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+  .qty-btn:hover { background: var(--border); }
+  .qty-value { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+  .cart-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; white-space: nowrap; }
+  .remove-btn { background: none; border: none; color: #555; font-size: 18px; cursor: pointer; transition: color .2s; align-self: flex-start; }
+  .remove-btn:hover { color: #ff4444; }
+  .cart-footer-box { padding: 20px 28px 28px; border-top: 1px solid var(--border); }
+  .cart-subtotal { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .cart-subtotal span { font-size: 13px; color: var(--muted); }
+  .cart-subtotal strong { font-size: 14px; color: var(--cream); }
+  .cart-total { display: flex; justify-content: space-between; margin-bottom: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .cart-total span { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .cart-total strong { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--cream); letter-spacing: 1px; }
+  .checkout-btn { width: 100%; background: var(--orange); border: none; color: #fff; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 18px; border-radius: 2px; cursor: pointer; transition: background .2s; }
+  .checkout-btn:hover { background: var(--orange2); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--cream); color: var(--bg); font-size: 13px; font-weight: 600; letter-spacing: 1px; padding: 14px 28px; border-radius: 2px; z-index: 500; transition: transform .35s cubic-bezier(.34,1.56,.64,1); white-space: nowrap; pointer-events: none; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* PAYMENT MODAL */
+  .pay-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 300; opacity: 0; pointer-events: none; transition: opacity .3s; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .pay-overlay.open { opacity: 1; pointer-events: all; }
+  .pay-modal { background: var(--card); border: 1px solid var(--border); border-radius: 6px; width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto; transform: translateY(24px); transition: transform .35s cubic-bezier(.4,0,.2,1); }
+  .pay-overlay.open .pay-modal { transform: translateY(0); }
+  .pay-steps { display: flex; align-items: center; padding: 28px 36px 0; }
+  .pay-step { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+  .pay-step span { width: 32px; height: 32px; border-radius: 50%; background: var(--card2); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--muted); transition: all .3s; }
+  .pay-step label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); transition: color .3s; }
+  .pay-step.active span { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .pay-step.active label { color: var(--cream); }
+  .pay-step.done span { background: #00C48C; border-color: #00C48C; color: #fff; }
+  .pay-step-line { flex: 1; height: 2px; background: var(--border); margin: 0 8px 22px; transition: background .3s; }
+  .pay-step-line.done { background: #00C48C; }
+  .pay-body { padding: 28px 36px 36px; }
+  .pay-body.hidden { display: none; }
+  .pay-title { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px; margin-bottom: 24px; color: var(--cream); }
+  .form-row { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+  .form-group.fg-sm { flex: 0 0 120px; min-width: 100px; }
+  .form-group.fg-lg { flex: 2; }
+  .form-group label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .form-group input, .form-group select { background: var(--card2); border: 1px solid var(--border); border-radius: 3px; padding: 11px 14px; color: var(--cream); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color .2s; -webkit-appearance: none; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--orange); }
+  .form-group input.error { border-color: #ff4444; }
+  .form-group input::placeholder { color: #444; }
+  .form-group select option { background: var(--card2); }
+  .pay-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); gap: 12px; }
+  .pay-btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--border); padding: 14px 32px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: border-color .2s; }
+  .pay-btn-ghost:hover { border-color: var(--cream); }
+  .pay-btn-primary { background: var(--orange); color: #fff; border: none; padding: 14px 32px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: background .2s; }
+  .pay-btn-primary:hover { background: var(--orange2); }
+  .pay-btn-primary:disabled { background: #333; color: var(--muted); cursor: not-allowed; }
+  .pay-methods { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .pay-method { display: flex; align-items: center; gap: 16px; background: var(--card2); border: 2px solid var(--border); border-radius: 4px; padding: 16px 20px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .pay-method:hover { border-color: #444; }
+  .pay-method.active { border-color: var(--orange); background: #1a0e08; }
+  .method-icon { font-size: 28px; flex-shrink: 0; }
+  .method-name { font-size: 15px; font-weight: 600; color: var(--cream); }
+  .method-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .method-check { margin-left: auto; width: 22px; height: 22px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s; }
+  .pay-method.active .method-check { opacity: 1; }
+  .method-form { animation: fadeIn .25s ease; }
+  .method-form.hidden { display: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .pix-box { background: var(--card2); border: 1px solid var(--border); border-radius: 4px; padding: 28px; display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+  .qr-grid { width: 140px; height: 140px; display: grid; grid-template-columns: repeat(14, 1fr); gap: 1px; background: #fff; padding: 8px; border-radius: 4px; }
+  .qr-cell { background: #000; border-radius: 1px; }
+  .qr-cell.white { background: #fff; }
+  .pix-info { flex: 1; min-width: 200px; }
+  .pix-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .pix-key-box { display: flex; align-items: center; gap: 10px; background: #0a0a0a; border: 1px solid var(--border); border-radius: 3px; padding: 10px 14px; margin-bottom: 12px; }
+  .pix-key-box span { font-size: 11px; color: var(--cream); flex: 1; word-break: break-all; font-family: monospace; }
+  .pix-copy-btn { background: var(--orange); border: none; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; cursor: pointer; flex-shrink: 0; transition: background .2s; }
+  .pix-copy-btn:hover { background: var(--orange2); }
+  .pix-hint { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .pix-discount { background: #00C48C22; border: 1px solid #00C48C55; border-radius: 3px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: #00C48C; }
+  .card-preview { perspective: 1000px; width: 320px; height: 190px; margin: 0 auto 24px; position: relative; }
+  .card-front, .card-back { position: absolute; inset: 0; border-radius: 14px; padding: 22px; backface-visibility: hidden; transition: transform .6s cubic-bezier(.4,0,.2,1); }
+  .card-front { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #ffffff1a; }
+  .card-back { background: linear-gradient(135deg, #0f3460, #16213e); transform: rotateY(180deg); border: 1px solid #ffffff1a; }
+  .card-preview.flipped .card-front { transform: rotateY(-180deg); }
+  .card-preview.flipped .card-back { transform: rotateY(0deg); }
+  .card-chip { font-size: 18px; color: #d4a843; }
+  .card-number-display { font-family: monospace; font-size: 17px; color: #fff; letter-spacing: 4px; text-align: center; }
+  .card-bottom { display: flex; align-items: flex-end; gap: 16px; }
+  .card-mini-label { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 3px; }
+  .card-holder-display { font-size: 12px; color: #fff; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-exp-display { font-family: monospace; font-size: 13px; color: #fff; letter-spacing: 2px; }
+  .card-brand { margin-left: auto; font-size: 22px; font-weight: 700; color: #fff; }
+  .card-stripe { background: #1a1a1a; height: 40px; margin: 16px -22px; }
+  .card-cvv-area { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; }
+  .card-cvv-display { background: #fff; color: #000; font-family: monospace; font-size: 14px; padding: 5px 14px; border-radius: 3px; letter-spacing: 4px; }
+  .boleto-box { background: var(--card2); border: 1px solid var(--border); border-radius: 4px; padding: 32px; text-align: center; }
+  .boleto-icon { font-size: 48px; margin-bottom: 16px; }
+  .boleto-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  .boleto-box p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .boleto-details { background: #0a0a0a; border: 1px solid var(--border); border-radius: 3px; padding: 16px; margin-bottom: 16px; }
+  .boleto-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; }
+  .boleto-row span { color: var(--muted); }
+  .boleto-row strong { color: var(--cream); }
+  .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .review-section { background: var(--card2); border: 1px solid var(--border); border-radius: 4px; padding: 20px; }
+  .review-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+  .review-content { font-size: 13px; color: var(--cream); line-height: 1.7; }
+  .review-items { background: var(--card2); border: 1px solid var(--border); border-radius: 4px; padding: 16px 20px; margin-bottom: 16px; }
+  .review-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .review-item:last-child { border-bottom: none; }
+  .review-item-emoji { font-size: 28px; }
+  .review-item-info { flex: 1; }
+  .review-item-name { font-size: 14px; font-weight: 500; }
+  .review-item-qty { font-size: 12px; color: var(--muted); }
+  .review-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 20px; }
+  .review-totals { padding: 0 4px; }
+  .review-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--border); }
+  .review-row span:last-child { color: var(--cream); }
+  .review-total-row { padding: 14px 0; border-bottom: none; }
+  .review-total-row span { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cream); }
+  .review-total-row strong { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--cream); }
+
+  /* SUCCESS */
+  .success-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 400; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .success-overlay.open { opacity: 1; pointer-events: all; }
+  .success-box { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 60px 48px; text-align: center; max-width: 420px; }
+  .success-icon { font-size: 64px; margin-bottom: 24px; }
+  .success-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 2px; margin-bottom: 12px; }
+  .success-box p { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+  .success-close { background: var(--orange); border: none; color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 32px; border-radius: 2px; cursor: pointer; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-stats { position: static; flex-direction: row; gap: 24px; margin-top: 40px; }
+    .stat-item { text-align: left; }
+    .section, .features-grid { padding-left: 20px; padding-right: 20px; }
+    .promo-banner { margin: 0 20px 60px; }
+    .cart-panel { width: 100%; right: -100%; }
+    footer { padding: 32px 20px; }
+    .review-grid { grid-template-columns: 1fr; }
+    .pay-body { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#"><span>S</span>TEPUP</a>
+  <ul class="nav-links">
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#promo">Promoções</a></li>
+    <li><a href="#features">Serviços</a></li>
+  </ul>
+  <div>
+    <button class="cart-btn" id="openCartBtn">
+      🛒 Carrinho
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">Nova Coleção 2025</p>
+  <h1>MOVE<br>DIFFERENT<br><em>STEP UP</em></h1>
+  <p class="hero-sub">Sneakers premium para quem não segue tendências — cria.</p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="#produtos">Ver Coleção</a>
+    <a class="btn-ghost" href="#promo">Ofertas do Dia</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-number">12K+</div><div class="stat-label">Clientes</div></div>
+    <div class="stat-item"><div class="stat-number">380</div><div class="stat-label">Modelos</div></div>
+    <div class="stat-item"><div class="stat-number">4.9★</div><div class="stat-label">Avaliação</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">FRETE GRÁTIS <span>✦</span></span>
+    <span class="marquee-item">NOVA COLEÇÃO <span>✦</span></span>
+    <span class="marquee-item">ATÉ 50% OFF <span>✦</span></span>
+    <span class="marquee-item">TROCA GRÁTIS <span>✦</span></span>
+    <span class="marquee-item">PARCELAMOS EM 12X <span>✦</span></span>
+    <span class="marquee-item">FRETE GRÁTIS <span>✦</span></span>
+    <span class="marquee-item">NOVA COLEÇÃO <span>✦</span></span>
+    <span class="marquee-item">ATÉ 50% OFF <span>✦</span></span>
+    <span class="marquee-item">TROCA GRÁTIS <span>✦</span></span>
+    <span class="marquee-item">PARCELAMOS EM 12X <span>✦</span></span>
+  </div>
+</div>
+
+<!-- PRODUTOS -->
+<section class="section" id="produtos">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">DESTAQUES</h2>
+      <p class="section-sub">Os mais vendidos da semana</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-cat="todos">Todos</button>
+      <button class="filter-tab" data-cat="corrida">Corrida</button>
+      <button class="filter-tab" data-cat="casual">Casual</button>
+      <button class="filter-tab" data-cat="basquete">Basquete</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <div class="product-card" data-cat="corrida">
+      <div class="product-image-wrap"><span class="product-badge">-20%</span>👟</div>
+      <div class="product-info">
+        <div class="product-brand">Nike</div>
+        <div class="product-name">Air Max 270</div>
+        <div class="product-model">React Edition — Preto/Laranja</div>
+        <div class="product-footer">
+          <div><div class="price-old">R$ 999</div><div class="price-new">R$ 799</div></div>
+          <button class="add-btn" data-name="Nike Air Max 270" data-price="799" data-brand="Nike" data-emoji="👟">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="casual">
+      <div class="product-image-wrap"><span class="product-badge new">Novo</span>👠</div>
+      <div class="product-info">
+        <div class="product-brand">Adidas</div>
+        <div class="product-name">Ultraboost 23</div>
+        <div class="product-model">Core — Branco/Gold</div>
+        <div class="product-footer">
+          <div><div class="price-new">R$ 1.149</div></div>
+          <button class="add-btn" data-name="Adidas Ultraboost 23" data-price="1149" data-brand="Adidas" data-emoji="👠">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="basquete">
+      <div class="product-image-wrap"><span class="product-badge">-35%</span>🏀</div>
+      <div class="product-info">
+        <div class="product-brand">Jordan</div>
+        <div class="product-name">Air Jordan 1 High</div>
+        <div class="product-model">Retro OG — Chicago</div>
+        <div class="product-footer">
+          <div><div class="price-old">R$ 2.199</div><div class="price-new">R$ 1.429</div></div>
+          <button class="add-btn" data-name="Air Jordan 1 High" data-price="1429" data-brand="Jordan" data-emoji="🏀">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="casual">
+      <div class="product-image-wrap"><span class="product-badge new">Novo</span>🥿</div>
+      <div class="product-info">
+        <div class="product-brand">New Balance</div>
+        <div class="product-name">990v6</div>
+        <div class="product-model">Made in USA — Cinza</div>
+        <div class="product-footer">
+          <div><div class="price-new">R$ 1.699</div></div>
+          <button class="add-btn" data-name="New Balance 990v6" data-price="1699" data-brand="New Balance" data-emoji="🥿">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="corrida">
+      <div class="product-image-wrap">👟</div>
+      <div class="product-info">
+        <div class="product-brand">Asics</div>
+        <div class="product-name">Gel-Kayano 30</div>
+        <div class="product-model">Performance — Azul/Prata</div>
+        <div class="product-footer">
+          <div><div class="price-new">R$ 889</div></div>
+          <button class="add-btn" data-name="Asics Gel-Kayano 30" data-price="889" data-brand="Asics" data-emoji="👟">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="casual">
+      <div class="product-image-wrap"><span class="product-badge">-15%</span>👞</div>
+      <div class="product-info">
+        <div class="product-brand">Vans</div>
+        <div class="product-name">Old Skool Pro</div>
+        <div class="product-model">Skate — Preto/Branco</div>
+        <div class="product-footer">
+          <div><div class="price-old">R$ 499</div><div class="price-new">R$ 424</div></div>
+          <button class="add-btn" data-name="Vans Old Skool Pro" data-price="424" data-brand="Vans" data-emoji="👞">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="basquete">
+      <div class="product-image-wrap"><span class="product-badge new">Novo</span>🏅</div>
+      <div class="product-info">
+        <div class="product-brand">Puma</div>
+        <div class="product-name">Clyde All-Pro</div>
+        <div class="product-model">Basquete — Amarelo/Preto</div>
+        <div class="product-footer">
+          <div><div class="price-new">R$ 749</div></div>
+          <button class="add-btn" data-name="Puma Clyde All-Pro" data-price="749" data-brand="Puma" data-emoji="🏅">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="corrida">
+      <div class="product-image-wrap"><span class="product-badge">-28%</span>🎽</div>
+      <div class="product-info">
+        <div class="product-brand">Hoka</div>
+        <div class="product-name">Clifton 9</div>
+        <div class="product-model">Road Running — Verde/Coral</div>
+        <div class="product-footer">
+          <div><div class="price-old">R$ 1.099</div><div class="price-new">R$ 791</div></div>
+          <button class="add-btn" data-name="Hoka Clifton 9" data-price="791" data-brand="Hoka" data-emoji="🎽">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<div class="promo-banner" id="promo">
+  <div class="promo-left">
+    <p class="promo-tag">Oferta Relâmpago · Termina em breve</p>
+    <h2 class="promo-title">LIQUIDAÇÃO<br>DE INVERNO</h2>
+    <p class="promo-desc">Modelos selecionados com desconto imperdível. Estoque limitado — aproveite antes que acabe.</p>
+    <button class="btn-primary" id="promoVerBtn" style="margin-top:16px">Ver Todos os Modelos</button>
+  </div>
+  <div class="promo-right">
+    <div class="promo-discount"><sup>até</sup>50<sup>%</sup></div>
+    <div class="promo-off">de desconto</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features-grid" id="features">
+  <div class="feature-card"><div class="feature-icon">🚚</div><div class="feature-title">Frete Grátis</div><div class="feature-desc">Entrega gratuita para todo o Brasil em compras acima de R$ 299.</div></div>
+  <div class="feature-card"><div class="feature-icon">🔄</div><div class="feature-title">Troca Fácil</div><div class="feature-desc">30 dias para trocar sem burocracia. Tamanho errado? A gente resolve.</div></div>
+  <div class="feature-card"><div class="feature-icon">🔒</div><div class="feature-title">Pagamento Seguro</div><div class="feature-desc">Checkout criptografado. Pix, cartão, boleto — você escolhe.</div></div>
+  <div class="feature-card"><div class="feature-icon">✅</div><div class="feature-title">100% Original</div><div class="feature-desc">Todos os produtos são originais com nota fiscal e garantia de fábrica.</div></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>S</span>TEPUP</div>
+  <div class="footer-links">
+    <a href="#">Sobre</a><a href="#">Política de Trocas</a><a href="#">Privacidade</a><a href="#">Contato</a>
+  </div>
+  <p class="footer-copy">© 2025 StepUp. Todos os direitos reservados.</p>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>🛒 Carrinho</h2>
+    <button class="close-btn" id="closeCartBtn">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Seu carrinho está vazio</p></div>
+  </div>
+  <div class="cart-footer-box" id="cartFooter" style="display:none">
+    <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">R$ 0</strong></div>
+    <div class="cart-subtotal"><span>Frete</span><strong style="color:#00C48C">Grátis</strong></div>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">R$ 0</strong></div>
+    <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- PAYMENT MODAL -->
+<div class="pay-overlay" id="payOverlay">
+  <div class="pay-modal" id="payModal">
+    <div class="pay-steps">
+      <div class="pay-step active" id="stepDot1"><span>1</span><label>Entrega</label></div>
+      <div class="pay-step-line" id="stepLine1"></div>
+      <div class="pay-step" id="stepDot2"><span>2</span><label>Pagamento</label></div>
+      <div class="pay-step-line" id="stepLine2"></div>
+      <div class="pay-step" id="stepDot3"><span>3</span><label>Revisão</label></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="pay-body" id="payStep1">
+      <h2 class="pay-title">Dados de Entrega</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Nome completo *</label><input type="text" id="fNome" placeholder="João da Silva"></div>
+        <div class="form-group"><label>CPF *</label><input type="text" id="fCpf" placeholder="000.000.000-00" maxlength="14"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>E-mail *</label><input type="email" id="fEmail" placeholder="joao@email.com"></div>
+        <div class="form-group"><label>Telefone *</label><input type="text" id="fTel" placeholder="(11) 99999-9999" maxlength="15"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group fg-sm"><label>CEP *</label><input type="text" id="fCep" placeholder="00000-000" maxlength="9"></div>
+        <div class="form-group fg-lg"><label>Endereço *</label><input type="text" id="fEnd" placeholder="Rua das Flores, 123"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group fg-sm"><label>Número *</label><input type="text" id="fNum" placeholder="123"></div>
+        <div class="form-group"><label>Complemento</label><input type="text" id="fComp" placeholder="Apto 4B"></div>
+        <div class="form-group"><label>Cidade *</label><input type="text" id="fCidade" placeholder="São Paulo"></div>
+      </div>
+      <div class="pay-footer">
+        <button class="pay-btn-ghost" id="step1Cancel">Cancelar</button>
+        <button class="pay-btn-primary" id="step1Next">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="pay-body hidden" id="payStep2">
+      <h2 class="pay-title">Forma de Pagamento</h2>
+      <div class="pay-methods">
+        <div class="pay-method active" id="mPix" data-method="pix">
+          <span class="method-icon">⚡</span>
+          <div><div class="method-name">Pix</div><div class="method-desc">Aprovação imediata · 5% de desconto</div></div>
+          <div class="method-check">✓</div>
+        </div>
+        <div class="pay-method" id="mCartao" data-method="cartao">
+          <span class="method-icon">💳</span>
+          <div><div class="method-name">Cartão de Crédito</div><div class="method-desc">Até 12x sem juros</div></div>
+          <div class="method-check">✓</div>
+        </div>
+        <div class="pay-method" id="mBoleto" data-method="boleto">
+          <span class="method-icon">📄</span>
+          <div><div class="method-name">Boleto Bancário</div><div class="method-desc">Vence em 3 dias úteis · 3% de desconto</div></div>
+          <div class="method-check">✓</div>
+        </div>
+      </div>
+
+      <div class="method-form" id="formPix">
+        <div class="pix-box">
+          <div class="qr-grid" id="qrGrid"></div>
+          <div class="pix-info">
+            <p class="pix-label">Chave Pix aleatória</p>
+            <div class="pix-key-box">
+              <span id="pixKey">3f8a2b1c-9d4e-4f7a-b2c8-1a9e3f5d7b2c</span>
+              <button class="pix-copy-btn" id="pixCopyBtn">Copiar</button>
+            </div>
+            <p class="pix-hint">Após o pagamento, a confirmação é automática em até 1 minuto.</p>
+            <div class="pix-discount">🎉 5% de desconto aplicado no Pix!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-form hidden" id="formCartao">
+        <div class="card-preview" id="cardPreview">
+          <div class="card-front">
+            <div class="card-chip">▬▬</div>
+            <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+            <div class="card-bottom">
+              <div><div class="card-mini-label">Titular</div><div class="card-holder-display" id="cardHolderDisplay">NOME DO TITULAR</div></div>
+              <div><div class="card-mini-label">Validade</div><div class="card-exp-display" id="cardExpDisplay">MM/AA</div></div>
+              <div class="card-brand" id="cardBrand">💳</div>
+            </div>
+          </div>
+          <div class="card-back">
+            <div class="card-stripe"></div>
+            <div class="card-cvv-area">
+              <span class="card-mini-label">CVV</span>
+              <div class="card-cvv-display" id="cardCvvDisplay">•••</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Número do cartão *</label><input type="text" id="cNum" placeholder="0000 0000 0000 0000" maxlength="19"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group fg-lg"><label>Nome no cartão *</label><input type="text" id="cNome" placeholder="NOME SOBRENOME"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group fg-sm"><label>Validade *</label><input type="text" id="cVal" placeholder="MM/AA" maxlength="5"></div>
+          <div class="form-group fg-sm"><label>CVV *</label><input type="text" id="cCvv" placeholder="•••" maxlength="4"></div>
+          <div class="form-group fg-sm"><label>Parcelas *</label><select id="cParcelas"><option value="">Selecione</option></select></div>
+        </div>
+      </div>
+
+      <div class="method-form hidden" id="formBoleto">
+        <div class="boleto-box">
+          <div class="boleto-icon">📄</div>
+          <h3>Boleto Bancário</h3>
+          <p>O boleto será gerado após a confirmação. Você terá <strong>3 dias úteis</strong> para pagar.</p>
+          <div class="boleto-details">
+            <div class="boleto-row"><span>Vencimento</span><strong id="boletoVenc">—</strong></div>
+            <div class="boleto-row"><span>Valor</span><strong id="boletoValor">—</strong></div>
+            <div class="boleto-row"><span>Desconto</span><strong style="color:#00C48C">3% aplicado</strong></div>
+          </div>
+          <p class="pix-hint">O boleto será enviado para o seu e-mail após a confirmação.</p>
+        </div>
+      </div>
+
+      <div class="pay-footer">
+        <button class="pay-btn-ghost" id="step2Back">← Voltar</button>
+        <button class="pay-btn-primary" id="step2Next">Revisar Pedido →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="pay-body hidden" id="payStep3">
+      <h2 class="pay-title">Revisar Pedido</h2>
+      <div class="review-grid">
+        <div class="review-section"><div class="review-label">📦 Entrega</div><div class="review-content" id="reviewEntrega">—</div></div>
+        <div class="review-section"><div class="review-label">💳 Pagamento</div><div class="review-content" id="reviewPagamento">—</div></div>
+      </div>
+      <div class="review-items" id="reviewItems"></div>
+      <div class="review-totals">
+        <div class="review-row"><span>Subtotal</span><span id="revSubtotal">—</span></div>
+        <div class="review-row"><span>Desconto</span><span id="revDesconto" style="color:#00C48C">—</span></div>
+        <div class="review-row"><span>Frete</span><span style="color:#00C48C">Grátis</span></div>
+        <div class="review-total-row review-row"><span>Total</span><strong id="revTotal">—</strong></div>
+      </div>
+      <div class="pay-footer">
+        <button class="pay-btn-ghost" id="step3Back">← Voltar</button>
+        <button class="pay-btn-primary" id="confirmBtn">✓ Confirmar Pedido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <h3>PEDIDO CONFIRMADO!</h3>
+    <p id="successMsg">Seu pedido foi realizado com sucesso!</p>
+    <button class="success-close" id="successCloseBtn">CONTINUAR COMPRANDO</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ── STATE ──
+  let cart = [];
+  let nextId = 1;
+  let payMethod = 'pix';
+
+  // ── HELPERS ──
+  function $(id) { return document.getElementById(id); }
+  function fmtBRL(n) { return n.toLocaleString('pt-BR'); }
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = '✓  ' + msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ── CART ──
+  function openCart() {
+    $('cartPanel').classList.add('open');
+    $('cartOverlay').classList.add('open');
+  }
+  function closeCart() {
+    $('cartPanel').classList.remove('open');
+    $('cartOverlay').classList.remove('open');
+  }
+
+  function addToCart(name, price, brand, emoji) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty++; }
+    else { cart.push({ id: nextId++, name, price, brand, emoji, qty: 1 }); }
+    renderCart();
+    showToast(name + ' adicionado!');
+    const el = $('cartCount');
+    el.classList.add('bump');
+    setTimeout(() => el.classList.remove('bump'), 350);
+    openCart();
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    renderCart();
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(i => i.id !== id);
+    renderCart();
+  }
+
+  function renderCart() {
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    $('cartCount').textContent = count;
+    const itemsEl = $('cartItems');
+    const footerEl = $('cartFooter');
+    if (cart.length === 0) {
+      itemsEl.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Seu carrinho está vazio</p></div>';
+      footerEl.style.display = 'none';
+    } else {
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-img">${item.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-brand">${item.brand}</div>
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-controls">
+              <button class="qty-btn" data-action="dec" data-id="${item.id}">−</button>
+              <span class="qty-value">${item.qty}</span>
+              <button class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+            <button class="remove-btn" data-action="remove" data-id="${item.id}">✕</button>
+            <span class="cart-item-price">R$ ${fmtBRL(item.price * item.qty)}</span>
+          </div>
+        </div>`).join('');
+      footerEl.style.display = 'block';
+      $('cartSubtotal').textContent = 'R$ ' + fmtBRL(total);
+      $('cartTotal').textContent = 'R$ ' + fmtBRL(total);
+    }
+  }
+
+  // ── FILTER ──
+  function filterProducts(cat) {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+    document.querySelectorAll('.product-card').forEach(c => c.classList.toggle('hidden', cat !== 'todos' && c.dataset.cat !== cat));
+  }
+
+  // ── PAYMENT STEPS ──
+  function goToStep(n) {
+    [1,2,3].forEach(i => {
+      $('payStep' + i).classList.toggle('hidden', i !== n);
+      const dot = $('stepDot' + i);
+      dot.classList.remove('active', 'done');
+      if (i === n) dot.classList.add('active');
+      else if (i < n) dot.classList.add('done');
+    });
+    [1,2].forEach(i => $('stepLine' + i).classList.toggle('done', i < n));
+    $('payModal').scrollTop = 0;
+  }
+
+  function openPayment() {
+    if (cart.length === 0) { showToast('Adicione produtos ao carrinho!'); return; }
+    closeCart();
+    buildQR();
+    buildParcelas();
+    updateBoleto();
+    selectMethod('pix');
+    goToStep(1);
+    $('payOverlay').classList.add('open');
+  }
+
+  function closePayment() {
+    $('payOverlay').classList.remove('open');
+  }
+
+  function selectMethod(m) {
+    payMethod = m;
+    ['pix','cartao','boleto'].forEach(id => {
+      const capitalized = id.charAt(0).toUpperCase() + id.slice(1);
+      $('m' + capitalized).classList.toggle('active', id === m);
+      $('form' + capitalized).classList.toggle('hidden', id !== m);
+    });
+  }
+
+  function validateStep1() {
+    const ids = ['fNome','fCpf','fEmail','fTel','fCep','fEnd','fNum','fCidade'];
+    let ok = true;
+    ids.forEach(id => {
+      const el = $(id);
+      const empty = !el.value.trim();
+      el.classList.toggle('error', empty);
+      if (empty) ok = false;
+    });
+    const emailEl = $('fEmail');
+    if (emailEl.value && !emailEl.value.includes('@')) { emailEl.classList.add('error'); ok = false; }
+    if (!ok) showToast('Preencha todos os campos obrigatórios');
+    return ok;
+  }
+
+  function validateStep2() {
+    if (payMethod !== 'cartao') return true;
+    const ids = ['cNum','cNome','cVal','cCvv','cParcelas'];
+    let ok = true;
+    ids.forEach(id => {
+      const el = $(id);
+      const empty = !el.value.trim();
+      el.classList.toggle('error', empty);
+      if (empty) ok = false;
+    });
+    if (!ok) showToast('Preencha os dados do cartão');
+    return ok;
+  }
+
+  function buildReview() {
+    const nome = $('fNome').value, end = $('fEnd').value, num = $('fNum').value;
+    const cidade = $('fCidade').value, email = $('fEmail').value;
+    $('reviewEntrega').innerHTML = nome + '<br>' + end + ', ' + num + '<br>' + cidade + '<br>' + email;
+
+    const labels = { pix:'⚡ Pix (5% desconto)', cartao:'💳 Cartão de Crédito', boleto:'📄 Boleto (3% desconto)' };
+    let pd = labels[payMethod];
+    if (payMethod === 'cartao') {
+      const last4 = $('cNum').value.replace(/\s/g,'').slice(-4);
+      pd += '<br>Final ' + last4 + ' · ' + $('cParcelas').value + 'x';
+    }
+    $('reviewPagamento').innerHTML = pd;
+
+    const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const disc = payMethod === 'pix' ? 0.05 : payMethod === 'boleto' ? 0.03 : 0;
+    const desconto = Math.round(subtotal * disc);
+    const total = subtotal - desconto;
+
+    $('reviewItems').innerHTML = cart.map(item => `
+      <div class="review-item">
+        <div class="review-item-emoji">${item.emoji}</div>
+        <div class="review-item-info">
+          <div class="review-item-name">${item.name}</div>
+          <div class="review-item-qty">Qtd: ${item.qty}</div>
+        </div>
+        <div class="review-item-price">R$ ${fmtBRL(item.price * item.qty)}</div>
+      </div>`).join('');
+
+    $('revSubtotal').textContent = 'R$ ' + fmtBRL(subtotal);
+    $('revDesconto').textContent = disc > 0 ? '- R$ ' + fmtBRL(desconto) : 'Nenhum';
+    $('revTotal').textContent = 'R$ ' + fmtBRL(total);
+  }
+
+  function buildQR() {
+    const grid = $('qrGrid');
+    grid.innerHTML = '';
+    const seed = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    for (let r = 0; r < 14; r++) {
+      for (let c = 0; c < 14; c++) {
+        const cell = document.createElement('div');
+        const isCorner = (r < 3 && c < 3) || (r < 3 && c > 10) || (r > 10 && c < 3);
+        const hash = (r * 17 + c * 31 + seed * 7) % 100;
+        cell.className = 'qr-cell' + (!isCorner && hash <= 55 ? ' white' : '');
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  function buildParcelas() {
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const sel = $('cParcelas');
+    sel.innerHTML = '<option value="">Selecione</option>';
+    for (let i = 1; i <= 12; i++) {
+      const val = (total / i).toFixed(2).replace('.',',');
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = i === 1 ? '1x de R$ ' + val + ' (à vista)' : i + 'x de R$ ' + val + ' sem juros';
+      sel.appendChild(opt);
+    }
+  }
+
+  function updateBoleto() {
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const disc = Math.round(total * 0.03);
+    const venc = new Date(); venc.setDate(venc.getDate() + 3);
+    $('boletoVenc').textContent = venc.toLocaleDateString('pt-BR');
+    $('boletoValor').textContent = 'R$ ' + fmtBRL(total - disc);
+  }
+
+  // ── CARD LIVE PREVIEW ──
+  function initCardInputs() {
+    $('cNum').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').slice(0,16);
+      this.value = v.replace(/(.{4})/g,'$1 ').trim();
+      const disp = (v + '0000000000000000').slice(0,16).replace(/(.{4})/g,'$1 ').trim();
+      $('cardNumDisplay').textContent = disp;
+      let brand = '💳';
+      if (/^4/.test(v)) brand = 'VISA';
+      else if (/^5[1-5]/.test(v)) brand = 'MC';
+      else if (/^3[47]/.test(v)) brand = 'AMEX';
+      $('cardBrand').textContent = brand;
+      this.classList.remove('error');
+    });
+    $('cNome').addEventListener('input', function() {
+      $('cardHolderDisplay').textContent = (this.value.toUpperCase() || 'NOME DO TITULAR').slice(0,22);
+      this.classList.remove('error');
+    });
+    $('cVal').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').slice(0,4);
+      if (v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2);
+      this.value = v;
+      $('cardExpDisplay').textContent = v || 'MM/AA';
+      this.classList.remove('error');
+    });
+    $('cCvv').addEventListener('focus', () => $('cardPreview').classList.add('flipped'));
+    $('cCvv').addEventListener('blur', () => $('cardPreview').classList.remove('flipped'));
+    $('cCvv').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g,'').slice(0,4);
+      $('cardCvvDisplay').textContent = '•'.repeat(this.value.length) || '•••';
+      this.classList.remove('error');
+    });
+    ['cNum','cNome','cVal'].forEach(id => {
+      $(id).addEventListener('focus', () => $('cardPreview').classList.remove('flipped'));
+    });
+  }
+
+  function initMasks() {
+    $('fCpf').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').slice(0,11);
+      v = v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+      this.value = v; this.classList.remove('error');
+    });
+    $('fTel').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').slice(0,11);
+      if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3');
+      else v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+      this.value = v; this.classList.remove('error');
+    });
+    $('fCep').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').slice(0,8);
+      this.value = v.replace(/(\d{5})(\d)/,'$1-$2'); this.classList.remove('error');
+    });
+    ['fNome','fEmail','fEnd','fNum','fCidade'].forEach(id => {
+      $(id).addEventListener('input', function() { this.classList.remove('error'); });
+    });
+  }
+
+  // ── EVENT LISTENERS (zero inline handlers) ──
+  function init() {
+    // Nav cart button
+    $('openCartBtn').addEventListener('click', openCart);
+
+    // Close cart
+    $('closeCartBtn').addEventListener('click', closeCart);
+    $('cartOverlay').addEventListener('click', closeCart);
+
+    // Add to cart buttons
+    document.getElementById('productsGrid').addEventListener('click', function(e) {
+      const btn = e.target.closest('.add-btn');
+      if (!btn) return;
+      addToCart(btn.dataset.name, parseInt(btn.dataset.price), btn.dataset.brand, btn.dataset.emoji);
+    });
+
+    // Cart item controls (qty/remove) — delegated
+    $('cartItems').addEventListener('click', function(e) {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const id = parseInt(btn.dataset.id);
+      if (btn.dataset.action === 'inc') changeQty(id, 1);
+      else if (btn.dataset.action === 'dec') changeQty(id, -1);
+      else if (btn.dataset.action === 'remove') removeItem(id);
+    });
+
+    // Filter tabs
+    document.querySelector('.filter-tabs').addEventListener('click', function(e) {
+      const btn = e.target.closest('.filter-tab');
+      if (btn) filterProducts(btn.dataset.cat);
+    });
+
+    // Promo ver todos
+    $('promoVerBtn').addEventListener('click', function() {
+      filterProducts('todos');
+      document.getElementById('produtos').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Checkout button → open payment
+    $('checkoutBtn').addEventListener('click', openPayment);
+
+    // Payment overlay click outside modal
+    $('payOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closePayment();
+    });
+
+    // Step 1
+    $('step1Cancel').addEventListener('click', closePayment);
+    $('step1Next').addEventListener('click', function() {
+      if (validateStep1()) goToStep(2);
+    });
+
+    // Step 2 — method selection
+    ['mPix','mCartao','mBoleto'].forEach(id => {
+      $(id).addEventListener('click', function() { selectMethod(this.dataset.method); });
+    });
+    $('step2Back').addEventListener('click', () => goToStep(1));
+    $('step2Next').addEventListener('click', function() {
+      if (validateStep2()) { buildReview(); goToStep(3); }
+    });
+
+    // Step 3
+    $('step3Back').addEventListener('click', () => goToStep(2));
+    $('confirmBtn').addEventListener('click', function() {
+      const btn = this;
+      btn.textContent = '⏳ Processando...';
+      btn.disabled = true;
+      setTimeout(function() {
+        closePayment();
+        const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+        const disc = payMethod === 'pix' ? 0.05 : payMethod === 'boleto' ? 0.03 : 0;
+        const total = subtotal - Math.round(subtotal * disc);
+        const msgs = {
+          pix: 'Pagamento via Pix confirmado instantaneamente.',
+          boleto: 'O boleto foi enviado para o seu e-mail.',
+          cartao: 'Pagamento no cartão aprovado com sucesso.'
+        };
+        $('successMsg').textContent = 'Total: R$ ' + fmtBRL(total) + '. ' + msgs[payMethod];
+
+        // Save order to localStorage for the admin panel
+        const order = {
+          id: 'PED-' + Date.now(),
+          date: new Date().toISOString(),
+          customer: {
+            nome: $('fNome').value,
+            email: $('fEmail').value,
+            tel: $('fTel').value,
+            cpf: $('fCpf').value,
+            endereco: $('fEnd').value + ', ' + $('fNum').value + ($('fComp').value ? ' ' + $('fComp').value : ''),
+            cidade: $('fCidade').value,
+            cep: $('fCep').value
+          },
+          items: cart.map(i => ({ name: i.name, brand: i.brand, emoji: i.emoji, qty: i.qty, price: i.price })),
+          subtotal: subtotal,
+          desconto: Math.round(subtotal * disc),
+          total: total,
+          method: payMethod,
+          status: payMethod === 'pix' ? 'Pago' : payMethod === 'cartao' ? 'Aprovado' : 'Aguardando'
+        };
+        try {
+          const orders = JSON.parse(localStorage.getItem('stepup_orders') || '[]');
+          orders.unshift(order);
+          localStorage.setItem('stepup_orders', JSON.stringify(orders));
+        } catch(e) {}
+
+        cart = []; renderCart();
+        btn.textContent = '✓ Confirmar Pedido';
+        btn.disabled = false;
+        $('successOverlay').classList.add('open');
+      }, 1800);
+    });
+
+    // Pix copy
+    $('pixCopyBtn').addEventListener('click', function() {
+      navigator.clipboard.writeText($('pixKey').textContent).catch(() => {});
+      this.textContent = 'Copiado!';
+      this.style.background = '#00C48C';
+      const self = this;
+      setTimeout(() => { self.textContent = 'Copiar'; self.style.background = ''; }, 2000);
+    });
+
+    // Success close
+    $('successCloseBtn').addEventListener('click', function() {
+      $('successOverlay').classList.remove('open');
+    });
+
+    initCardInputs();
+    initMasks();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
